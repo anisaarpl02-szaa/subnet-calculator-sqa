@@ -78,6 +78,7 @@
             letter-spacing: -0.02em;
             background: linear-gradient(135deg, #ffffff 30%, #93c5fd 100%);
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
             margin-bottom: 0.5rem;
         }
@@ -194,6 +195,42 @@
             font-size: 0.95rem;
             min-width: 45px;
             text-align: center;
+        }
+
+        .action-row {
+            margin-top: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 0.75rem;
+        }
+
+        .calc-status {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #34d399;
+        }
+
+        .calc-status.pending {
+            color: #fbbf24;
+        }
+
+        .btn-hitung {
+            background: var(--primary);
+            border: 1px solid var(--primary);
+            color: #ffffff;
+            padding: 0.6rem 1.3rem;
+            border-radius: 0.55rem;
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .btn-hitung:hover {
+            background: var(--primary-hover);
+            border-color: var(--primary-hover);
         }
 
         .presets-row {
@@ -601,15 +638,24 @@
                 </div>
             </div>
 
+            <div class="action-row">
+                <span id="calcStatus" class="calc-status">Terhitung</span>
+                <button type="button" id="btnHitung" class="btn-hitung">Hitung</button>
+            </div>
+
             <!-- Preset buttons -->
             <div class="presets-row">
                 <span class="preset-label">Preset Populer:</span>
-                <button class="btn-preset" onclick="setPreset('192.168.1.1', 24)">192.168.1.1/24 (LAN Standar)</button>
-                <button class="btn-preset" onclick="setPreset('10.0.0.1', 8)">10.0.0.1/8 (Kelas A)</button>
-                <button class="btn-preset" onclick="setPreset('172.16.0.1', 16)">172.16.0.1/16 (Kelas B)</button>
-                <button class="btn-preset" onclick="setPreset('192.168.10.1', 28)">192.168.10.1/28 (Small
+                <button type="button" class="btn-preset" onclick="setPreset('192.168.1.1', 24)">192.168.1.1/24 (LAN
+                    Standar)</button>
+                <button type="button" class="btn-preset" onclick="setPreset('10.0.0.1', 8)">10.0.0.1/8 (Kelas
+                    A)</button>
+                <button type="button" class="btn-preset" onclick="setPreset('172.16.0.1', 16)">172.16.0.1/16 (Kelas
+                    B)</button>
+                <button type="button" class="btn-preset" onclick="setPreset('192.168.10.1', 28)">192.168.10.1/28 (Small
                     Office)</button>
-                <button class="btn-preset" onclick="setPreset('10.254.1.1', 30)">10.254.1.1/30 (PTP Link)</button>
+                <button type="button" class="btn-preset" onclick="setPreset('10.254.1.1', 30)">10.254.1.1/30 (PTP
+                    Link)</button>
             </div>
         </div>
 
@@ -665,9 +711,7 @@
             </div>
 
             <div class="bit-container">
-                <div class="octet-row" id="octetVisualizer">
-                    <!-- Dynamically rendered octets -->
-                </div>
+                <div class="octet-row" id="octetVisualizer"></div>
             </div>
         </div>
 
@@ -696,7 +740,7 @@
                                 <span id="detailIp">192.168.1.1</span>
                                 <div id="detailIpBin" class="binary-text">11000000.10101000.00000001.00000001</div>
                             </div>
-                            <button class="copy-btn" onclick="copyText('detailIp')">Salin</button>
+                            <button type="button" class="copy-btn" onclick="copyText('detailIp')">Salin</button>
                         </td>
                     </tr>
                     <tr>
@@ -706,7 +750,7 @@
                                 <span id="detailMask">255.255.255.0</span>
                                 <div id="detailMaskBin" class="binary-text">11111111.11111111.11111111.00000000</div>
                             </div>
-                            <button class="copy-btn" onclick="copyText('detailMask')">Salin</button>
+                            <button type="button" class="copy-btn" onclick="copyText('detailMask')">Salin</button>
                         </td>
                     </tr>
                     <tr>
@@ -717,7 +761,7 @@
                                 <div id="detailWildcardBin" class="binary-text">00000000.00000000.00000000.11111111
                                 </div>
                             </div>
-                            <button class="copy-btn" onclick="copyText('detailWildcard')">Salin</button>
+                            <button type="button" class="copy-btn" onclick="copyText('detailWildcard')">Salin</button>
                         </td>
                     </tr>
                     <tr>
@@ -727,7 +771,8 @@
                                 <span id="detailCidrNetwork">192.168.1.0/24</span>
                                 <div id="detailNetworkBin" class="binary-text">11000000.10101000.00000001.00000000</div>
                             </div>
-                            <button class="copy-btn" onclick="copyText('detailCidrNetwork')">Salin</button>
+                            <button type="button" class="copy-btn"
+                                onclick="copyText('detailCidrNetwork')">Salin</button>
                         </td>
                     </tr>
                     <tr>
@@ -738,21 +783,21 @@
                                 <div id="detailBroadcastBin" class="binary-text">11000000.10101000.00000001.11111111
                                 </div>
                             </div>
-                            <button class="copy-btn" onclick="copyText('detailBroadcast')">Salin</button>
+                            <button type="button" class="copy-btn" onclick="copyText('detailBroadcast')">Salin</button>
                         </td>
                     </tr>
                     <tr>
                         <td class="col-prop">Host Pertama yang Dapat Dipakai</td>
                         <td class="col-val">
                             <span id="detailFirstHost">192.168.1.1</span>
-                            <button class="copy-btn" onclick="copyText('detailFirstHost')">Salin</button>
+                            <button type="button" class="copy-btn" onclick="copyText('detailFirstHost')">Salin</button>
                         </td>
                     </tr>
                     <tr>
                         <td class="col-prop">Host Terakhir yang Dapat Dipakai</td>
                         <td class="col-val">
                             <span id="detailLastHost">192.168.1.254</span>
-                            <button class="copy-btn" onclick="copyText('detailLastHost')">Salin</button>
+                            <button type="button" class="copy-btn" onclick="copyText('detailLastHost')">Salin</button>
                         </td>
                     </tr>
                     <tr>
@@ -812,9 +857,7 @@
                             <th>Host Tersedia</th>
                         </tr>
                     </thead>
-                    <tbody id="subnetTableBody">
-                        <!-- Populated by JS -->
-                    </tbody>
+                    <tbody id="subnetTableBody"></tbody>
                 </table>
             </div>
         </div>
@@ -827,15 +870,43 @@
     <div id="toast">Teks berhasil disalin ke clipboard!</div>
 
     <script>
-        // Inisialisasi dropdown CIDR
         const cidrSelect = document.getElementById('cidrSelect');
         const cidrRange = document.getElementById('cidrRange');
         const cidrBadge = document.getElementById('cidrBadge');
         const ipInput = document.getElementById('ipInput');
         const ipError = document.getElementById('ipError');
         const subdivideSelect = document.getElementById('subdivideSelect');
+        const btnHitung = document.getElementById('btnHitung');
+        const calcStatus = document.getElementById('calcStatus');
 
-        // Buat daftar dropdown CIDR 1 s/d 32
+        let currentNetworkInt = 0;
+        let currentCidr = 24;
+
+        function setPendingState() {
+            calcStatus.textContent = 'Input berubah — klik Hitung';
+            calcStatus.classList.add('pending');
+        }
+
+        function setCalculatedState() {
+            calcStatus.textContent = 'Terhitung';
+            calcStatus.classList.remove('pending');
+        }
+
+        function intToIp(int) {
+            return [
+                (int >>> 24) & 255,
+                (int >>> 16) & 255,
+                (int >>> 8) & 255,
+                int & 255
+            ].join('.');
+        }
+
+        function cidrToSubnetMask(cidr) {
+            if (cidr === 0) return "0.0.0.0";
+            const mask = (0xFFFFFFFF << (32 - cidr)) >>> 0;
+            return intToIp(mask);
+        }
+
         function populateCidrOptions() {
             cidrSelect.innerHTML = '';
             for (let i = 1; i <= 32; i++) {
@@ -847,29 +918,10 @@
             }
         }
 
-        // Helper konversi CIDR ke Netmask Dotted Decimal
-        function cidrToSubnetMask(cidr) {
-            if (cidr === 0) return "0.0.0.0";
-            const mask = (0xFFFFFFFF << (32 - cidr)) >>> 0;
-            return intToIp(mask);
-        }
-
-        // Konversi IP string ke 32-bit unsigned integer
         function ipToInt(ip) {
             return ip.split('.').reduce((acc, octet) => ((acc << 8) + parseInt(octet, 10)) >>> 0, 0);
         }
 
-        // Konversi 32-bit unsigned integer ke string IP
-        function intToIp(int) {
-            return [
-                (int >>> 24) & 255,
-                (int >>> 16) & 255,
-                (int >>> 8) & 255,
-                int & 255
-            ].join('.');
-        }
-
-        // Format integer ke biner dotted
         function intToBinaryDotted(int) {
             const octets = [
                 (int >>> 24) & 255,
@@ -880,7 +932,6 @@
             return octets.map(o => o.toString(2).padStart(8, '0')).join('.');
         }
 
-        // Validasi format IPv4
         function isValidIpv4(ip) {
             const parts = ip.trim().split('.');
             if (parts.length !== 4) return false;
@@ -892,7 +943,6 @@
             return true;
         }
 
-        // Deteksi Kelas & Ruang IP
         function getIpClassification(ipInt) {
             const firstOctet = (ipInt >>> 24) & 255;
             let ipClass = "Kelas A";
@@ -922,295 +972,244 @@
             } else if (octet1 === 169 && octet2 === 254) {
                 typeText = "Link-Local / APIPA (RFC 3927)";
                 tagClass = "tag-special";
-            } else if (octet1 === 100 && octet2 >= 64 && octet2 <= 127) {
-                typeText = "Shared CGNAT (RFC 6598)";
-                tagClass = "tag-special";
-            } else if (firstOctet >= 224 && firstOctet <= 239) {
-                typeText = "Multicast (RFC 5771)";
-                tagClass = "tag-special";
-            } else if (firstOctet >= 240) {
-                typeText = "Reserved / Eksperimental";
+            } else if (firstOctet >= 224) {
+                typeText = "Multicast / Reserved";
                 tagClass = "tag-special";
             }
 
             return { ipClass, typeText, tagClass };
         }
 
-        // Perhitungan Utama Subnet (Terhubung ke FastAPI /api/subnet)
-        let currentAbortController = null;
-
-        async function calculateSubnet() {
-            const ipStr = ipInput.value.trim();
-            const cidr = parseInt(cidrSelect.value, 10);
-
-            if (currentAbortController) {
-                currentAbortController.abort();
-            }
-            currentAbortController = new AbortController();
-
-            try {
-                const response = await fetch(`/api/subnet?ip=${encodeURIComponent(ipStr)}&prefix=${cidr}`, {
-                    signal: currentAbortController.signal
-                });
-
-                if (!response.ok) {
-                    const errorData = await response.json().catch(() => ({ detail: 'Format input tidak valid' }));
-                    ipError.textContent = errorData.detail || 'Terjadi kesalahan pada input.';
-                    ipError.style.display = 'block';
-                    return;
-                }
-
-                ipError.style.display = 'none';
-                const data = await response.json();
-
-                // Update Stat Cards dengan data dari API
-                document.getElementById('statNetwork').textContent = data.network;
-                document.getElementById('statBroadcast').textContent = data.broadcast ? data.broadcast : '- (Tidak ada)';
-
-                let rangeStr = "";
-                if (cidr === 32) {
-                    rangeStr = `${data.first_host} (Host Tunggal)`;
-                } else if (cidr === 31) {
-                    rangeStr = `${data.first_host} - ${data.last_host} (RFC 3021 PTP)`;
-                } else {
-                    rangeStr = `${data.first_host} - ${data.last_host}`;
-                }
-                document.getElementById('statHostRange').textContent = rangeStr;
-                document.getElementById('statUsableHosts').textContent = data.usable_hosts.toLocaleString('id-ID');
-                const totalHosts = Math.pow(2, 32 - cidr);
-                document.getElementById('statTotalHosts').textContent = `Dari total ${totalHosts.toLocaleString('id-ID')} alamat`;
-
-                // Update Rincian Tabel
-                const ipInt = ipToInt(ipStr);
-                const maskInt = cidr === 0 ? 0 : ((0xFFFFFFFF << (32 - cidr)) >>> 0);
-                const wildcardInt = (~maskInt) >>> 0;
-                const networkInt = ipToInt(data.network);
-
-                document.getElementById('detailIp').textContent = ipStr;
-                document.getElementById('detailIpBin').textContent = intToBinaryDotted(ipInt);
-
-                document.getElementById('detailMask').textContent = data.mask;
-                document.getElementById('detailMaskBin').textContent = intToBinaryDotted(maskInt);
-
-                document.getElementById('detailWildcard').textContent = intToIp(wildcardInt);
-                document.getElementById('detailWildcardBin').textContent = intToBinaryDotted(wildcardInt);
-
-                document.getElementById('detailCidrNetwork').textContent = `${data.network}/${cidr}`;
-                document.getElementById('detailNetworkBin').textContent = intToBinaryDotted(networkInt);
-
-                document.getElementById('detailBroadcast').textContent = data.broadcast ? data.broadcast : '- (Tidak ada)';
-                if (data.broadcast) {
-                    document.getElementById('detailBroadcastBin').textContent = intToBinaryDotted(ipToInt(data.broadcast));
-                } else {
-                    document.getElementById('detailBroadcastBin').textContent = '-';
-                }
-
-                document.getElementById('detailFirstHost').textContent = data.first_host;
-                document.getElementById('detailLastHost').textContent = data.last_host;
-
-                // Klasifikasi
-                const classification = getIpClassification(ipInt);
-                document.getElementById('detailClass').textContent = classification.ipClass;
-                const tagBadge = document.getElementById('detailTypeBadge');
-                tagBadge.textContent = classification.typeText;
-                tagBadge.className = `tag ${classification.tagClass}`;
-
-                document.getElementById('detailInteger').textContent = ipInt;
-                document.getElementById('detailHex').textContent = '0x' + ipInt.toString(16).toUpperCase().padStart(8, '0');
-
-                // Visualisasi 32-bit & Subdivide
-                renderBitVisualizer(ipInt, cidr);
-                updateSubdividerOptions(cidr, networkInt);
-            } catch (err) {
-                if (err.name === 'AbortError') return;
-                // Fallback jika dibuka langsung tanpa server (misal file://)
-                if (!isValidIpv4(ipStr)) {
-                    ipError.textContent = "Format IP tidak valid! Harap masukkan format 0.0.0.0 s/d 255.255.255.255";
-                    ipError.style.display = 'block';
-                    return;
-                }
-                ipError.style.display = 'none';
-            }
-        }
-
-        // Visualizer 32-bit (Network vs Host)
         function renderBitVisualizer(ipInt, cidr) {
+            const container = document.getElementById('octetVisualizer');
+            container.innerHTML = '';
             document.getElementById('netBitsCount').textContent = cidr;
             document.getElementById('hostBitsCount').textContent = 32 - cidr;
 
-            const octetVisualizer = document.getElementById('octetVisualizer');
-            octetVisualizer.innerHTML = '';
-
-            const octets = [
-                (ipInt >>> 24) & 255,
-                (ipInt >>> 16) & 255,
-                (ipInt >>> 8) & 255,
-                ipInt & 255
-            ];
-
-            let globalBitIndex = 0;
-
-            octets.forEach((val, octetIdx) => {
-                const octetBox = document.createElement('div');
-                octetBox.className = 'octet-box';
+            for (let o = 0; o < 4; o++) {
+                const octetVal = (ipInt >>> (24 - o * 8)) & 255;
+                const binStr = octetVal.toString(2).padStart(8, '0');
+                const box = document.createElement('div');
+                box.className = 'octet-box';
 
                 const title = document.createElement('div');
                 title.className = 'octet-title';
-                title.textContent = `Oktet ${octetIdx + 1}: ${val}`;
-                octetBox.appendChild(title);
+                title.textContent = `Oktet ${o + 1} (${octetVal})`;
+                box.appendChild(title);
 
                 const strip = document.createElement('div');
                 strip.className = 'bit-strip';
 
-                const binStr = val.toString(2).padStart(8, '0');
                 for (let b = 0; b < 8; b++) {
-                    const bitElem = document.createElement('div');
-                    const isNetBit = globalBitIndex < cidr;
-                    bitElem.className = `bit-cell ${isNetBit ? 'bit-net' : 'bit-host'}`;
-                    bitElem.textContent = binStr[b];
-                    bitElem.title = `Bit ${globalBitIndex + 1}: ${isNetBit ? 'Network' : 'Host'}`;
-                    strip.appendChild(bitElem);
-                    globalBitIndex++;
+                    const bitIdx = o * 8 + b;
+                    const isNet = bitIdx < cidr;
+                    const cell = document.createElement('div');
+                    cell.className = `bit-cell ${isNet ? 'bit-net' : 'bit-host'}`;
+                    cell.textContent = binStr[b];
+                    strip.appendChild(cell);
                 }
 
-                octetBox.appendChild(strip);
-                octetVisualizer.appendChild(octetBox);
-            });
+                box.appendChild(strip);
+                container.appendChild(box);
+            }
         }
 
-        // Update opsi pemecahan subnet
-        function updateSubdividerOptions(currentCidr, networkInt) {
-            const savedSubdivide = parseInt(subdivideSelect.value, 10);
+        function populateSubdivideOptions(cidr) {
             subdivideSelect.innerHTML = '';
-
-            if (currentCidr >= 30) {
+            if (cidr >= 31) {
                 const opt = document.createElement('option');
-                opt.value = "";
-                opt.textContent = "Tidak dapat dibagi lagi";
+                opt.value = '';
+                opt.textContent = 'Tidak dapat dipecah lagi';
                 subdivideSelect.appendChild(opt);
-                document.getElementById('subnetTableBody').innerHTML = '<tr><td colspan="5" style="text-align: center; color: var(--text-dim); padding: 1.5rem;">Ukuran prefix saat ini sudah terlalu kecil untuk dipecah lagi.</td></tr>';
+                document.getElementById('subnetTableBody').innerHTML =
+                    '<tr><td colspan="5" style="text-align:center;color:var(--text-dim);">Prefix /31 atau /32 tidak memiliki subnet lebih kecil.</td></tr>';
                 return;
             }
 
-            const maxCidr = Math.min(30, currentCidr + 6); // Batasi maksimum agar tabel tidak ribuan baris
-            for (let c = currentCidr + 1; c <= maxCidr; c++) {
+            const maxTarget = Math.min(32, cidr + 6);
+            for (let target = cidr + 1; target <= maxTarget; target++) {
+                const count = Math.pow(2, target - cidr);
                 const opt = document.createElement('option');
-                opt.value = c;
-                const subnetsCount = Math.pow(2, c - currentCidr);
-                opt.textContent = `/${c} (${subnetsCount} subnet, ${Math.max(0, Math.pow(2, 32 - c) - 2)} host/subnet)`;
+                opt.value = target;
+                opt.textContent = `/${target} (${count.toLocaleString('id-ID')} subnet)`;
                 subdivideSelect.appendChild(opt);
             }
 
-            // Atur default
-            if (savedSubdivide && savedSubdivide > currentCidr && savedSubdivide <= maxCidr) {
-                subdivideSelect.value = savedSubdivide;
-            } else {
-                subdivideSelect.value = currentCidr + 1;
-            }
-
-            renderSubnetTable(currentCidr, parseInt(subdivideSelect.value, 10), networkInt);
+            const defaultTarget = Math.min(32, cidr + 2);
+            subdivideSelect.value = defaultTarget <= maxTarget ? defaultTarget : cidr + 1;
+            renderSubnets(currentNetworkInt, cidr, parseInt(subdivideSelect.value, 10));
         }
 
-        // Render daftar tabel pecahan subnet
-        function renderSubnetTable(parentCidr, targetCidr, parentNetworkInt) {
+        function renderSubnets(networkInt, parentCidr, targetCidr) {
             const tbody = document.getElementById('subnetTableBody');
             tbody.innerHTML = '';
 
-            if (isNaN(targetCidr) || targetCidr <= parentCidr) {
-                tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: var(--text-dim); padding: 1rem;">Pilih prefix tujuan yang lebih besar dari /' + parentCidr + '</td></tr>';
-                return;
-            }
+            if (!targetCidr || targetCidr <= parentCidr || parentCidr >= 31) return;
 
+            const blockSize = Math.pow(2, 32 - targetCidr);
             const totalSubnets = Math.pow(2, targetCidr - parentCidr);
-            const subnetBlockSize = Math.pow(2, 32 - targetCidr);
-            const displayLimit = Math.min(totalSubnets, 64); // Render maksimal 64 entri demi performa browser
+            const limit = Math.min(totalSubnets, 64);
 
-            for (let i = 0; i < displayLimit; i++) {
-                const subNetInt = (parentNetworkInt + (i * subnetBlockSize)) >>> 0;
-                const subBroadcastInt = (subNetInt + subnetBlockSize - 1) >>> 0;
-                const usable = Math.max(0, subnetBlockSize - 2);
+            for (let i = 0; i < limit; i++) {
+                const subNetInt = (networkInt + i * blockSize) >>> 0;
+                const subBcInt = (subNetInt + blockSize - 1) >>> 0;
+                const totalAddr = blockSize;
+                const usable = targetCidr === 32 ? 1 : (targetCidr === 31 ? 2 : Math.max(0, totalAddr - 2));
 
-                let rangeStr = "";
-                if (targetCidr === 31) {
-                    rangeStr = `${intToIp(subNetInt)} - ${intToIp(subBroadcastInt)}`;
-                } else if (targetCidr === 32) {
-                    rangeStr = intToIp(subNetInt);
-                } else {
-                    rangeStr = `${intToIp(subNetInt + 1)} - ${intToIp(subBroadcastInt - 1)}`;
+                let hostRangeStr = '-';
+                if (targetCidr === 32) {
+                    hostRangeStr = intToIp(subNetInt);
+                } else if (targetCidr === 31) {
+                    hostRangeStr = `${intToIp(subNetInt)} - ${intToIp(subBcInt)}`;
+                } else if (usable > 0) {
+                    hostRangeStr = `${intToIp((subNetInt + 1) >>> 0)} - ${intToIp((subBcInt - 1) >>> 0)}`;
                 }
 
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
-                <td style="color: var(--text-dim);">${i + 1}</td>
-                <td style="font-weight: 600; color: #60a5fa;">${intToIp(subNetInt)}/${targetCidr}</td>
-                <td>${rangeStr}</td>
-                <td style="color: #fbbf24;">${intToIp(subBroadcastInt)}</td>
-                <td style="color: #34d399;">${usable.toLocaleString('id-ID')}</td>
-            `;
+                    <td>${i + 1}</td>
+                    <td>${intToIp(subNetInt)}/${targetCidr}</td>
+                    <td>${hostRangeStr}</td>
+                    <td>${intToIp(subBcInt)}</td>
+                    <td>${usable.toLocaleString('id-ID')}</td>
+                `;
                 tbody.appendChild(tr);
             }
 
-            if (totalSubnets > displayLimit) {
+            if (totalSubnets > limit) {
                 const tr = document.createElement('tr');
-                tr.innerHTML = `<td colspan="5" style="text-align: center; color: var(--text-dim); padding: 0.75rem;">... Menampilkan ${displayLimit} dari ${totalSubnets} subnet untuk menjaga kecepatan rendering ...</td>`;
+                tr.innerHTML = `<td colspan="5" style="text-align:center;color:var(--text-dim);">Menampilkan ${limit} dari ${totalSubnets.toLocaleString('id-ID')} subnet.</td>`;
                 tbody.appendChild(tr);
             }
         }
 
-        // Set Preset Helper
+        function calculateSubnet(refreshSubdivide = true) {
+            const rawIp = ipInput.value.trim();
+            const cidr = Math.min(32, Math.max(1, parseInt(cidrSelect.value, 10) || 24));
+
+            if (!isValidIpv4(rawIp)) {
+                ipError.style.display = 'block';
+                setPendingState();
+                return;
+            }
+            ipError.style.display = 'none';
+
+            const ipInt = ipToInt(rawIp);
+            const maskInt = cidr === 0 ? 0 : ((0xFFFFFFFF << (32 - cidr)) >>> 0);
+            const wildcardInt = (~maskInt) >>> 0;
+            const networkInt = (ipInt & maskInt) >>> 0;
+            const broadcastInt = (networkInt | wildcardInt) >>> 0;
+
+            currentNetworkInt = networkInt;
+            currentCidr = cidr;
+
+            const totalAddresses = Math.pow(2, 32 - cidr);
+            let usableHosts = 0;
+            let firstHostStr = '-';
+            let lastHostStr = '-';
+            let hostRangeText = '-';
+
+            if (cidr === 32) {
+                usableHosts = 1;
+                firstHostStr = intToIp(networkInt);
+                lastHostStr = intToIp(networkInt);
+                hostRangeText = firstHostStr;
+            } else if (cidr === 31) {
+                usableHosts = 2;
+                firstHostStr = intToIp(networkInt);
+                lastHostStr = intToIp(broadcastInt);
+                hostRangeText = `${firstHostStr} - ${lastHostStr}`;
+            } else {
+                usableHosts = Math.max(0, totalAddresses - 2);
+                firstHostStr = intToIp((networkInt + 1) >>> 0);
+                lastHostStr = intToIp((broadcastInt - 1) >>> 0);
+                hostRangeText = `${firstHostStr} - ${lastHostStr}`;
+            }
+
+            document.getElementById('statNetwork').textContent = intToIp(networkInt);
+            document.getElementById('statBroadcast').textContent = intToIp(broadcastInt);
+            document.getElementById('statHostRange').textContent = hostRangeText;
+            document.getElementById('statUsableHosts').textContent = usableHosts.toLocaleString('id-ID');
+            document.getElementById('statTotalHosts').textContent = `Dari total ${totalAddresses.toLocaleString('id-ID')} alamat`;
+
+            document.getElementById('detailIp').textContent = rawIp;
+            document.getElementById('detailIpBin').textContent = intToBinaryDotted(ipInt);
+
+            document.getElementById('detailMask').textContent = intToIp(maskInt);
+            document.getElementById('detailMaskBin').textContent = intToBinaryDotted(maskInt);
+
+            document.getElementById('detailWildcard').textContent = intToIp(wildcardInt);
+            document.getElementById('detailWildcardBin').textContent = intToBinaryDotted(wildcardInt);
+
+            document.getElementById('detailCidrNetwork').textContent = `${intToIp(networkInt)}/${cidr}`;
+            document.getElementById('detailNetworkBin').textContent = intToBinaryDotted(networkInt);
+
+            document.getElementById('detailBroadcast').textContent = intToIp(broadcastInt);
+            document.getElementById('detailBroadcastBin').textContent = intToBinaryDotted(broadcastInt);
+
+            document.getElementById('detailFirstHost').textContent = firstHostStr;
+            document.getElementById('detailLastHost').textContent = lastHostStr;
+
+            const { ipClass, typeText, tagClass } = getIpClassification(ipInt);
+            document.getElementById('detailClass').textContent = ipClass;
+            const badgeEl = document.getElementById('detailTypeBadge');
+            badgeEl.textContent = typeText;
+            badgeEl.className = `tag ${tagClass}`;
+
+            document.getElementById('detailInteger').textContent = ipInt.toString();
+            document.getElementById('detailHex').textContent = '0x' + ipInt.toString(16).toUpperCase().padStart(8, '0');
+
+            renderBitVisualizer(ipInt, cidr);
+
+            if (refreshSubdivide) {
+                populateSubdivideOptions(cidr);
+            } else {
+                renderSubnets(currentNetworkInt, currentCidr, parseInt(subdivideSelect.value, 10));
+            }
+
+            setCalculatedState();
+        }
+
+        function syncCidr(val) {
+            const n = Math.min(32, Math.max(1, parseInt(val, 10) || 24));
+            cidrSelect.value = n;
+            cidrRange.value = n;
+            cidrBadge.textContent = `/${n}`;
+        }
+
         function setPreset(ip, cidr) {
             ipInput.value = ip;
-            cidrSelect.value = cidr;
-            cidrRange.value = cidr;
-            cidrBadge.textContent = `/${cidr}`;
-            calculateSubnet();
+            syncCidr(cidr);
+            setPendingState();
         }
 
-        // Salin Teks ke Clipboard
         function copyText(elementId) {
-            const text = document.getElementById(elementId).textContent;
-            navigator.clipboard.writeText(text).then(() => {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            navigator.clipboard.writeText(el.textContent.trim()).then(() => {
                 const toast = document.getElementById('toast');
-                toast.textContent = `Berhasil menyalin "${text}"`;
                 toast.classList.add('show');
-                setTimeout(() => {
-                    toast.classList.remove('show');
-                }, 2000);
-            }).catch(err => {
-                console.error('Gagal menyalin:', err);
+                setTimeout(() => toast.classList.remove('show'), 2000);
             });
         }
 
-        // Event Listeners
-        populateCidrOptions();
-        cidrSelect.value = 24;
-
-        ipInput.addEventListener('input', calculateSubnet);
-
-        cidrSelect.addEventListener('change', () => {
-            cidrRange.value = cidrSelect.value;
-            cidrBadge.textContent = `/${cidrSelect.value}`;
-            calculateSubnet();
+        ipInput.addEventListener('input', setPendingState);
+        cidrSelect.addEventListener('change', (e) => {
+            syncCidr(e.target.value);
+            setPendingState();
         });
-
-        cidrRange.addEventListener('input', () => {
-            cidrSelect.value = cidrRange.value;
-            cidrBadge.textContent = `/${cidrRange.value}`;
-            calculateSubnet();
+        cidrRange.addEventListener('input', (e) => {
+            syncCidr(e.target.value);
+            setPendingState();
         });
-
         subdivideSelect.addEventListener('change', () => {
-            const ipStr = ipInput.value.trim();
-            if (isValidIpv4(ipStr)) {
-                const cidr = parseInt(cidrSelect.value, 10);
-                const maskInt = (0xFFFFFFFF << (32 - cidr)) >>> 0;
-                const networkInt = (ipToInt(ipStr) & maskInt) >>> 0;
-                renderSubnetTable(cidr, parseInt(subdivideSelect.value, 10), networkInt);
-            }
+            renderSubnets(currentNetworkInt, currentCidr, parseInt(subdivideSelect.value, 10));
         });
+        btnHitung.addEventListener('click', () => calculateSubnet(true));
 
-        // Kalkulasi awal
-        calculateSubnet();
+        populateCidrOptions();
+        syncCidr(24);
+        calculateSubnet(true);
     </script>
 
 </body>
